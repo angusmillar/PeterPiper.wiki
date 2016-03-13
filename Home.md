@@ -20,7 +20,7 @@ string sPatientSurname = oHl7.Segment("PID").Field(5).Component(1).AsString;
 
 ```
 
-I have worked with HL7 V2 messaging for many years and certainly know the pain that most implementers face. Of main concern are live interfaces outputting non-standard messages. This is the norm, not the exception. Yet, the leading V2 parsers tend to be written on the premise that all messages will be standards compliant and make working with, even the slightly non-standard, messages difficult.
+Working with HL7 V2 messaging for years I certainly know the pain that most implementers face. Of main concern are live interfaces outputting non-standard messages. This is the norm, not the exception. Yet, the leading V2 parsers tend to be written on the premise that all messages will be standards compliant and make working with, even the slightly non-standard, messages difficult.
 
 Petter Piper takes a different approach. With the loss of descriptive properties and concrete validation, Peter Piper gains tremendous flexibility and simplicity. This is a design trade-off that has been taken for few reasons:
 
