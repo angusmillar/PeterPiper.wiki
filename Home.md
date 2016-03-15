@@ -14,7 +14,7 @@
 using PeterPiper.Hl7.V2.Model;
 
 string MyHL7V2Message = "Any HL7 V2 Message as a string";
-Message oHl7 = new Message(MyHL7V2Message);
+var oHl7 = Creator.Message(MyHL7V2Message);
 
 string sPatientSurname = oHl7.Segment("PID").Field(5).Component(1).AsString;
 
