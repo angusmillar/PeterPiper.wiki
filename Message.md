@@ -1,11 +1,47 @@
 # Whole Message parsing examples
 
-```C#
-    //Good idea to include the following namespace
-    using PeterPiper.Hl7.V2.Model;
+> These all examples are using a 'MessageExample' string which can is seen at the bottom of the page. 
 
-    //Here is a HL7 message as a string
-    String MessageExample = "MSH|^~\&|SUPER-LIS^2.16.840.1.113883.19.1^ISO|GOODPATH^4321^AUSNATA|Rhubarb-EMR^2.16.840.1.113883.19.4.2^ISO|GOODHOSP^2.16.840.1.113883.19.5^ISO|20150410112000+1000||ORU^R01^ORU_R01|P0000051504102331070|P|2.4|||AL|NE|AUS|8859/1
+## How to parse a message ##
+
+```C#
+//Good idea to include the following using statement at the top of you source file.
+using PeterPiper.Hl7.V2.Model;
+
+//Parse the message into the object model
+var oHL7 = Creator.Message(MessageExample);
+```
+
+## Basic message header segment information (MSH) ##
+
+### Message Control ID from MSH-10 (e.g P0000051504102331070)
+```C#
+string MessageControlID = oHL7.Segment("MSH").Field(10).AsString;    
+
+//Alternatively you could you the MessageControlID property shortcut   
+string MessageControlID = oHL7.MessageControlID;
+```
+###Message creation date & time MSH-7 (e.g 20150410112000+1000 as a DateTimeOffset)    
+```C#   
+DateTimeOffset MessageDateTime = oHL7.Segment("MSH").Field(7).Convert.DateTime.GetDateTimeOffset();
+
+//Alternatively you could use the MessageCreationDateTime property shortcut 
+DateTimeOffset MessageCreationDateTime = oHL7.MessageCreationDateTime;
+```
+
+```C#
+//Get the Type of message from MSH-9.1 (e.g ORU)
+string MessageType = oHL7.Segment("MSH").Field(9).Component(1).AsString;
+    
+//Alternatively you could could you this shortcut 
+string MessageType = oHL7.MessageType;
+```
+
+### Here is the HL7 message example that the 'MessageExample' string variable was set to in all the example code above.
+
+```C#
+//Here is a HL7 message as a string
+String MessageExample = "MSH|^~\&|SUPER-LIS^2.16.840.1.113883.19.1^ISO|GOODPATH^4321^AUSNATA|Rhubarb-EMR^2.16.840.1.113883.19.4.2^ISO|GOODHOSP^2.16.840.1.113883.19.5^ISO|20150410112000+1000||ORU^R01^ORU_R01|P0000051504102331070|P|2.4|||AL|NE|AUS|8859/1
                              PID|1||2142363^^^GOODHOSP^MR~61405230941^^^AUSHIC^MC~WA123456B^^^AUSDVA^DVG~8003608833357361^^^AUSHIC^NI||PatientSurnameOne^FirstnameOne^MiddleNameOne^SufixOne^PrefixOne^^L~PatientSurnameTwo^FirstnameTwo^MiddleNameTwo^SufixTwo^PrefixTwo^^M||194506241031|M|||Unit 1^111 Nehta Street^Brisbane^^4000^AUS^H~Unit 2^222 NehtaTwo Street^Brisbane^^4000^AUS^B||^PRN^PH^^^^93235615|^WPN^CP^^^^0414778341
                              PV1|1|O|Ward1^RoomE8^Bed10^GOODHOSP&2.16.840.1.113883.19.5&ISO||||ABCB^DrASurname^DrAttending^^^Dr^^^SUPER-LIS~123456^DrASurname^DrAttending^^^Dr^^^GOODHOSP~2304227F^DrASurname^DrAttending^^^Dr^^^AUSHICPR|HIJK^DrASurname^DrReferring^^^Dr^^^SUPER-LIS~858595^DrASurname^DrReferring^^^Dr^^^GOODHOSP~2929016F^DrASurname^DrReferring^^^Dr^^^AUSHICPR
                              ORC|RE|112233^RhubarbOrders^2.16.840.1.113883.19.4.1.5^ISO|15P000005-123456^SUPER-LIS^2.16.840.1.113883.19.1.2^ISO|44556677^RhubarbOrdersGroupID^2.16.840.1.113883.19.4.1.4^ISO|CM||||201504100800+1000|||DFTR^DrBSurname^DrOrdering^^^Dr^^^SUPER-LIS~958678^DrBSurname^DrOrdering^^^Dr^^^GOODHOSP~4322581B^DrBSurname^DrOrdering^^^Dr^^^AUSHICPR~8003600000000000^DrBSurname^DrOrdering^^^Dr^^^AUSHIC^^^^^NPI||^WPN^PH^^^^0893412041|201504100730+1000
@@ -23,20 +59,5 @@
                              OBX|11|NM|^^^MONOS^Monocytes^GOODPATH||0.7|x10\S\9/L^^ISO+|0.1-0.8||||F|||201504100930+1000|""|RO56^SurnameResponsibleObserver^Givenname^^^^^^SUPER-LIS
                              OBX|12|NM|^^^EOS^Eosinophils^GOODPATH||0.0|x10\S\9/L^^ISO+|0.0-0.4||||F|||201504100930+1000|""|RO56^SurnameResponsibleObserver^Givenname^^^^^^SUPER-LIS
                              OBX|13|NM|^^^BASOS^Basophils^GOODPATH||0.0|x10\S\9/L^^ISO+|0.0-0.2||||F|||201504100930+1000|""|RO56^SurnameResponsibleObserver^Givenname^^^^^^SUPER-LIS
-                             OBX|14|TX|TXT^TXT^AUSPDI^FBE^Full Blood Count^GOODPATH||CUMULATIVE REPORT~Req No:    P000001   P000002   P000003   P000004   P000005~  Date:   29/06/13  30/06/13  01/07/13  16/07/13  10/04/15~  Time:      07:37     08:23     08:20     19:20     23:30  Units    Ref Range~------------------------------------------------------------------------------~BLOOD COUNT~Hb            138       141       139       135       145   g/L      130-180~WCC           7.9       7.5       7.5       9.5      12.1H  x10\S\9/L  4.0-11.0~Plat          280       299       272       186       198   x10\S\9/L  150-400~MCV            87        88        86        86        81   fL       80-96~RCC          4.87      5.02      4.97      4.79      5.30   x10\S\12/L 4.50-6.50~HCT          0.42      0.44      0.43      0.41      0.43   L/L      0.40-0.54~MCH          28.3      28.1      28.0      28.2      27.4   pg       24.0-32.0~MCHC          327       320       326       328       338   g/L      320-360~RDW          13.8      13.9      14.0      14.3H     15.5H  %        11.0-14.0~MPV          10.7      10.8H     10.7      11.0H     11.2H  fL       6.4-10.7~Differential~Neut           3.9       3.6       3.7       4.6       9.3H x10\S\9/L  2.0-7.5~Lymph          2.9       2.9       2.7       3.6       2.1  x10\S\9/L  1.0-4.0~Mono           0.7       0.5       0.6       0.7       0.7  x10\S\9/L  0.1-0.8~Eos            0.5H      0.4       0.4       0.6H      0.0  x10\S\9/L  0.0-0.4~Baso           0.0       0.0       0.0       0.0       0.0  x10\S\9/L  0.0-0.2|||A|||F|||201504100930+1000|""|RO56^SurnameResponsibleObserver^Givenname^^^^^^SUPER-LIS" ```
-
-```C#
-    //Parse the message into the object model
-    var oHL7 = Creator.Message(item);  
-
-    //There a few shortcuts to get the key information from the Message Header segment as follows:
-
-    //Get the messages Message Control ID from MSH-10 (e.g P0000051504102331070)
-    string MessageControlID = target.MessageControlID;
-
-    //Get the date and time the message was created from MSH-7 (e.g 20150410112000+1000 as a DateTimeOffset)
-    DateTimeOffset MessageCreationDateTime = target.MessageCreationDateTime;
-
-    //Get the Type of message from MSH-9.1 (e.g ORU)
-    string MessageType = target.MessageType;
+                             OBX|14|TX|TXT^TXT^AUSPDI^FBE^Full Blood Count^GOODPATH||CUMULATIVE REPORT~Req No:    P000001   P000002   P000003   P000004   P000005~  Date:   29/06/13  30/06/13  01/07/13  16/07/13  10/04/15~  Time:      07:37     08:23     08:20     19:20     23:30  Units    Ref Range~------------------------------------------------------------------------------~BLOOD COUNT~Hb            138       141       139       135       145   g/L      130-180~WCC           7.9       7.5       7.5       9.5      12.1H  x10\S\9/L  4.0-11.0~Plat          280       299       272       186       198   x10\S\9/L  150-400~MCV            87        88        86        86        81   fL       80-96~RCC          4.87      5.02      4.97      4.79      5.30   x10\S\12/L 4.50-6.50~HCT          0.42      0.44      0.43      0.41      0.43   L/L      0.40-0.54~MCH          28.3      28.1      28.0      28.2      27.4   pg       24.0-32.0~MCHC          327       320       326       328       338   g/L      320-360~RDW          13.8      13.9      14.0      14.3H     15.5H  %        11.0-14.0~MPV          10.7      10.8H     10.7      11.0H     11.2H  fL       6.4-10.7~Differential~Neut           3.9       3.6       3.7       4.6       9.3H x10\S\9/L  2.0-7.5~Lymph          2.9       2.9       2.7       3.6       2.1  x10\S\9/L  1.0-4.0~Mono           0.7       0.5       0.6       0.7       0.7  x10\S\9/L  0.1-0.8~Eos            0.5H      0.4       0.4       0.6H      0.0  x10\S\9/L  0.0-0.4~Baso           0.0       0.0       0.0       0.0       0.0  x10\S\9/L  0.0-0.2|||A|||F|||201504100930+1000|""|RO56^SurnameResponsibleObserver^Givenname^^^^^^SUPER-LIS"
 ```
