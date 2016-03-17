@@ -1,13 +1,12 @@
 # Peter Piper Parser
 
-## ## This documentation is still under construction 
+**Peter Piper is an HL7 V2 Parser for .NET Framework 4 implemented in C# and compiles to a single PeterPiper.dll**
 ***
 
-> MSH|^~\&|~Peter Piper parsed a peck of pickled patients~A peck of pickled patients Peter Piper parsed~If Peter Piper picked a peck of pickled patients~Where's the peck of pickled patients Peter Piper parsed?
+> **MSH**|^~\&|**Peter Piper** parsed a peck of pickled patients~A peck of pickled patients **Peter Piper** parsed~If **Peter Piper** picked a peck of pickled patients~Where's the peck of pickled patients **Peter Piper** parsed?
 
 ***
 
-****Peter Piper is an HL7 V2 Parser for .net implemented in C#****
 
 ```C#
 //Simple example:
@@ -26,10 +25,9 @@ Peter Piper takes a different approach. With the loss of descriptive properties 
 
 * Simplicity
 * Flexibility
-* The majority of messages in the wild are not standard
-* You are the expert and it's your job to validate as required, not the parser
+* Non-standard messages
 
-Of course, in a perfect world, the last point would be false, but for V2 the horse has bolted and we are left to deal with what we have; a non-perfect world. If you have spent any time in V2 messages land then you will know the phrase:
+The HL7 V2 horse has bolted and we are left to deal with what we have; a non-perfect world. If you have spent any time in V2 messages land then you will know the phrase:
 > "If you have seen one HL7 V2 interface, then you have seen one HL7 V2 interface."
 
 So how does Peter Piper work? It deals with the very basics of HL7 V2 messages, the basic syntax of the message and not the archetypes or data types that are then built on top of the basics. The core parts of a V2 message are:
