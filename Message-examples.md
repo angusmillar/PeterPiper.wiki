@@ -36,7 +36,12 @@ var oHL7 = Creator.Message("2.4", "ORU", "R01", "123456789");
 //Or, Assign the Message Control Id and Message Structure on creation of the message
 var oHL7 = Creator.Message("2.4", "ORU", "R01", "123456789", "ORU_R01");
 
-//You may also first create an MSH Segment and then create a message from that segment.
+//Or, clone an already parsed message to create a new instance of the message
+string MessageExample = "<This would be an HL7 V2 Message>"
+var oHL7MsgInstance1 = Creator.Message(MessageExample);
+var oHL7MsgInstance2 = oHL7Msg1.Clone()
+
+//Or, First create an MSH Segment instance, and then create a message from that segment instance.
 //Just remember you must have the minimum data of: Message Type, Message Trigger & Message Version.
 var MyMshSegment = Creator.Segment("MSH|^~\&|||||20160317112000+1000||ORU^R01|123456789|P|2.4|||AL|NE");
 var oHL7 = Creator.Message(MyMshSegment);
