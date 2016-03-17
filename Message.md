@@ -1,43 +1,91 @@
-# Whole Message parsing examples
+# Message examples
 
-> These all examples are using a 'MessageExample' string which can is seen at the bottom of the page. 
-
-## How to parse a message ##
+## Parse an existing message ##
 
 ```C#
 //Good idea to include the following using statement at the top of you source file.
 using PeterPiper.Hl7.V2.Model;
 
-//Parse the message into the object model
+//Parse a whole message into the object model from a string 
+string MessageExample = "<This would be a HL7 V2 Message>"
 var oHL7 = Creator.Message(MessageExample);
+
+//Or, parse a whole message into the object model from a string list
+String<List> MyMessageStringList = new String<List>();
+MyMessageStringList.Add("<Populate the string list with a segment per item>");
+var oHL7 = Creator.Message(MyMessageStringList);
+
+//You can also tell the parser to only parse the MSH segment. 
+//This can be useful when you need to move through many messages fast 
+//to find a particular message creation date or Message Control ID.
+string MessageExample = "<This would be a HL7 V2 Message>"
+var oHL7 = Creator.Message(MessageExample, true);  
 ```
 
-## Basic message header segment information (MSH) ##
+## Create a new message
+When creating a new message the bare minimum required by Peter Piper is the Message Type, Message Trigger & Message Version. This will generate a new message with a single MSH segment as follows: 
+> **MSH**|^~\&|||||20160317112000+1000||ORU^R01|4f3c300a-356a-42b4-a4f5-1afa7d4d0e3d|P|2.4|||AL|NE
 
-### Message Control ID from MSH-10 (e.g P0000051504102331070)
+**Note:** Peter piper has defaulted the message date & time to datetime.now() and allocated a GUID as the Message Control ID. You may then change anything as desired. 
+
+```C#
+//The bare minimum to required start a new message Version, MessageType, MessageTrigger
+var oHL7 = Creator.Message("2.4", "ORU", "R01");
+
+//Or, Assign the Message Control Id on creation of the message
+var oHL7 = Creator.Message("2.4", "ORU", "R01", "123456789");
+
+//Or, Assign the Message Control Id and Message Structure on creation of the message
+var oHL7 = Creator.Message("2.4", "ORU", "R01", "123456789", "ORU_R01");
+
+//You may also first create an MSH Segment and then create a message from that segment.
+//Just remember you must have the minimum data of: Message Type, Message Trigger & Message Version.
+var MyMshSegment = Creator.Segment("MSH|^~\&|||||20160317112000+1000||ORU^R01|123456789|P|2.4|||AL|NE");
+var oHL7 = Creator.Message(MyMshSegment);
+
+```
+
+***
+
+## Access basic message header information (MSH) ##
+
+### Message Control ID (MSH-10)
 ```C#
 string MessageControlID = oHL7.Segment("MSH").Field(10).AsString;    
 
-//Alternatively you could you the MessageControlID property shortcut   
+//Alternatively, you could you the MessageControlID property shortcut   
 string MessageControlID = oHL7.MessageControlID;
 ```
-###Message creation date & time MSH-7 (e.g 20150410112000+1000 as a DateTimeOffset)    
+###Message creation date & time (MSH-7)     
 ```C#   
 DateTimeOffset MessageDateTime = oHL7.Segment("MSH").Field(7).Convert.DateTime.GetDateTimeOffset();
 
-//Alternatively you could use the MessageCreationDateTime property shortcut 
+//Alternatively, you could use the MessageCreationDateTime property shortcut 
 DateTimeOffset MessageCreationDateTime = oHL7.MessageCreationDateTime;
 ```
-
+###Message type (MSH-9.1) & Message Trigger (MSH-9.2)
 ```C#
-//Get the Type of message from MSH-9.1 (e.g ORU)
 string MessageType = oHL7.Segment("MSH").Field(9).Component(1).AsString;
+string MessageTrigger = oHL7.Segment("MSH").Field(9).Component(2).AsString;
     
-//Alternatively you could could you this shortcut 
+//Alternatively, you could use the MessageType & MessageTrigger property shortcut 
 string MessageType = oHL7.MessageType;
+string MessageTrigger = oHL7.MessageTrigger;
 ```
 
-### Here is the HL7 message example that the 'MessageExample' string variable was set to in all the example code above.
+###Message Version (MSH-12)
+```C#
+string MessageVersion = oHL7.Segment("MSH").Field(12).AsString;
+    
+//Alternatively, you could use the MessageVersion property shortcut 
+string MessageVersion = oHL7.MessageVersion;
+```
+
+
+
+***
+
+### HL7 V2 message example
 
 ```C#
 //Here is a HL7 message as a string
