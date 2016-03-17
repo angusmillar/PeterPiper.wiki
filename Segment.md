@@ -59,5 +59,12 @@ if (oHL7.SegmentCount("PID") > 0)
   //Acccess the patients surname from PID-5
   string ThePatientSurname = oPID.Field(5).Component(1).AsString;
 }
-```
 
+if (oHL7.SegmentCount("OBX") > 0)
+{
+  var oOBXHemaglobin = oHL7.SegmentList("OBX").SingleOrDefault(x => x.Field(3).Component(4).AsString == "HB");
+  
+
+}
+
+```
