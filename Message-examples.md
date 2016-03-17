@@ -52,21 +52,21 @@ var oHL7 = Creator.Message(MyMshSegment);
 
 ## Access basic message header information (MSH) ##
 
-### Message Control ID (MSH-10)
+### (MSH-10) Message Control ID 
 ```C#
 string MessageControlID = oHL7.Segment("MSH").Field(10).AsString;    
 
 //Alternatively, you could you the MessageControlID property shortcut   
 string MessageControlID = oHL7.MessageControlID;
 ```
-###Message creation date & time (MSH-7)     
+###(MSH-7) Message creation date & time      
 ```C#   
 DateTimeOffset MessageDateTime = oHL7.Segment("MSH").Field(7).Convert.DateTime.GetDateTimeOffset();
 
 //Alternatively, you could use the MessageCreationDateTime property shortcut 
 DateTimeOffset MessageCreationDateTime = oHL7.MessageCreationDateTime;
 ```
-###Message type (MSH-9.1) & Message Trigger (MSH-9.2)
+###(MSH-9.1 & MSH-9.2) Message type & Message Trigger
 ```C#
 string MessageType = oHL7.Segment("MSH").Field(9).Component(1).AsString;
 string MessageTrigger = oHL7.Segment("MSH").Field(9).Component(2).AsString;
@@ -76,7 +76,7 @@ string MessageType = oHL7.MessageType;
 string MessageTrigger = oHL7.MessageTrigger;
 ```
 
-###Message Version (MSH-12)
+###(MSH-12) Message Version 
 ```C#
 string MessageVersion = oHL7.Segment("MSH").Field(12).AsString;
     
