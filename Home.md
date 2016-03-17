@@ -36,7 +36,7 @@ So how does Peter Piper work? It deals with the very basics of HL7 V2 messages, 
 
 * ***Message:*** the message as a whole ```MSH|^~\&|SUPER-LIS^2.16.840.1.113883.19.1^ISO|NE...etc```
 * ***Segments:*** each line in a message, Segments are terminated by carriage return ```<cr>```
-* ***Elements:*** an Element hold many repeating Fields 
+* ***Elements:*** an Element holds many repeating Fields 
 ```|this is field 1 in Element 1~this is field 2 in Element 1|```  
 * ***Repeats:*** a Repeat is a single Field when there are many within an Element, as in the example above where there are 2 repeats. 
 * ***Fields:*** a single Field within an Element. Often when we have many Fields in an Element we call them Repeats
