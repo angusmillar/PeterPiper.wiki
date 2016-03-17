@@ -36,12 +36,16 @@ So how does Peter Piper work. It deals with the very basics of HL7 V2 messages, 
 
 * ***Message:*** the message as a whole
 * ***Segments:*** each line in a message
-* ***Elements:*** a Field that can hold many repeating fields, e.g Element = ```|this is field 1~this is field 2|```  
+* ***Elements:*** a Field that can hold many repeating fields 
+```|this is field 1 in Element 1~this is field 2 in Element 1|```  
 * ***Repeats:*** a Repeat is a single Field when there are many within an Element, as in the example above. 
 * ***Fields:*** a single Field within an Element. Often when we have many Fields in an Element we call them Repeats
-* ***Components:*** a Field can have many Components e.g ```|Compoent1^Compoent2^Compoent3|```
-* ***SubCompoents:*** a Component can have many SubComponents e.g ```|Compoent1^SubCompoent1&SubCompoent2&SubCompoent3^Compoent3|``` 
-* ***Content:*** A string can have escapes within it such as the highlighting escape ```\H\```. Content is the stuff between the escapes e.g ```|This is content 0 not highlighted\H\ this is content 1 highlighted \N\ this is content 2 not highlighted|``` 
+* ***Components:*** a Field can have many Components 
+```|Compoent1^Compoent2^Compoent3|```
+* ***SubCompoents:*** a Component can have many SubComponents
+```|Compoent1^SubCompoent1&SubCompoent2&SubCompoent3^Compoent3|``` 
+* ***Content:*** A string can have escapes within it such as the highlighting escape ```\H\```. Content is the stuff between the escapes 
+```|This is content 0 not highlighted\H\ this is content 1 highlighted \N\ this is content 2 not highlighted|``` 
 
  
     
