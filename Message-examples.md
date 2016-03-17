@@ -1,5 +1,3 @@
-# Message examples
-
 ## Parse an existing message ##
 
 ```C#
