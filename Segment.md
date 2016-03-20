@@ -61,7 +61,8 @@ OBX|3|NM|^^^HCT^HCT^GOODLAB||0.43|L/L^^ISO+|0.40-0.54||||F
 string MessageExample = "<This would be the example HL7 message from above>"
 var oHL7 = Creator.Message(MessageExample);
 
-//Setup some string variables to populate. We will get the Haemoglobin's result value and the HCT's normal range.
+//Setup some string variables to populate. 
+//We will get the Haemoglobin's result value and the HCT's normal range.
 string TheHaemoglobinResultValue = string.Empty;
 string TheHctNormalRangeValue = string.Empty;
 
@@ -79,7 +80,31 @@ if (oHL7.SegmentCount("OBX") > 0)
   
   if (oOBXHct != null)  
     TheHctNormalRangeValue = oOBXHct.Field(7).AsString;
-    
+
+  //Although not as useful we can also locate a segment via its zero base index in the message
+  //This gets the sixth segment
+  oOBXHemaglobin = oHL7.Segment(5);
+
+  //This gets the seventh segment
+  oOBXHct = oHL7.Segment(7);
+
+  //Or we could get the list of all the OBX segments and locate via the index in the list
+  oOBXHemaglobin = oHL7.SegmentList("OBX")[1]; 
+  oOBXHct = oHL7.SegmentList("OBX")[3]    
+
+  //Or finally, you could iterate all segments looking for what you want
+  for (int i = 0; i < oHL7.SegmentCount(); i++)
+  {
+    if (oHL7.Segment(i).Code == "OBX")
+    {
+      if (oHL7.Segment(i).Field(3).Component(4).AsString == "HB")
+      {
+        TheHaemoglobinResultValue = oHL7.Segment(i).Field(5).AsString;
+      }
+    }
+  } 
+
+  //Although of all these, I find the first example the most flexible and useful 
 }
 
 ```
