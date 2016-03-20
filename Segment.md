@@ -39,7 +39,7 @@ string TheResultUnitType = oHL7.Segment("OBX").Field(6).Component(3).AsString;
 
 **Locate a Segment**
 
-Notice in the example above we did not specify which OBX segment we required. Peter Piper will always default to the first segment of the type asked for starting from the top of the message. Below we will look at other ways to select the desired segment when there are many of the same type present. 
+Notice in the example above we did not specify which OBX segment we required. Peter Piper will always default to the first segment of the type asked for, starting from the top of the message. Below we will look at other ways to select the desired segment when there are many of the same type. 
 
 *Our example message will be as follows:*
 ```
@@ -52,12 +52,10 @@ OBX|1|NM|^^^HB^Haemoglobin^GOODLAB||145|g/L^^ISO+|130-180||||F
 OBX|2|NM|^^^RCC^Red Cell Count^GOODLAB||5.30|x10\S\12/L^^ISO+|4.50-6.50||||F
 OBX|3|NM|^^^HCT^HCT^GOODLAB||0.43|L/L^^ISO+|0.40-0.54||||F
 ```
-***The Code:***
+
 
 ```C#
 //Parse a whole message into the object model from a string
- 
-//Parse the message
 string MessageExample = "<This would be the example HL7 message from above>"
 var oHL7 = Creator.Message(MessageExample);
 
@@ -69,11 +67,11 @@ string TheHctNormalRangeValue = string.Empty;
 //Check there are more then zero OBX Segments in our message
 if (oHL7.SegmentCount("OBX") > 0)
 {
-  //Obtain a reference to the Segments we are interested in
+  //Obtain a reference to the segments we are interested in
   var oOBXHemaglobin = oHL7.SegmentList("OBX").SingleOrDefault(x => x.Field(3).Component(4).AsString == "HB");
   var oOBXHct = oHL7.SegmentList("OBX").SingleOrDefault(x => x.Field(3).Component(4).AsString == "HCT");
 
-  //Get the values we are interested in from the Segments.
+  //Get the values we are interested in from the segments.
   //I also check we actually found the segment with a check for null.  
   if (oOBXHemaglobin != null)
     TheHaemoglobinResultValue = oOBXHemaglobin.Field(5).AsString;
@@ -104,7 +102,70 @@ if (oHL7.SegmentCount("OBX") > 0)
     }
   } 
 
-  //Although of all these, I find the first example the most flexible and useful 
+  //Although, of all these, I find the first example the most flexible and useful 
 }
 
+```
+
+**Add a Segment**
+
+The 'Add' method will always add the given segment to the end of the message.
+```C#
+  //Parse a whole message into the object model from a string
+  string MessageExample = "<This would be the example HL7 message from above>"
+  var oHL7 = Creator.Message(MessageExample);
+
+  //Obtain a reference to the segments we are interested in
+  var oOBXHemaglobin = oHL7.SegmentList("OBX").SingleOrDefault(x => x.Field(3).Component(4).AsString == "HB");
+
+  //Make a clone of the Hemaglobin OBX segment to a new segment instance
+  var oNewOBXSegment = oOBXHemaglobin.Clone();
+
+  //Update the segment  
+  oNewOBXSegment.Field(1).AsString = "4";
+  oNewOBXSegment.Field(2).AsString = "NM";
+  oNewOBXSegment.Field(3).Component(4).AsString = "PLAT";
+  oNewOBXSegment.Field(3).Component(5).AsString = "Platelet";
+  oNewOBXSegment.Field(5).AsString = "198";
+  oNewOBXSegment.Field(6).Component(1).AsString = "x10^9/L";
+  oNewOBXSegment.Field(7).AsString = "150-400";
+  oNewOBXSegment.Field(14).AsString = "201504111035+1000";
+
+  //Add the new Segment to the end of the message 
+  oHL7.Add(oNewOBXSegment);
+```
+
+**Insert a Segment**
+
+The 'Insert' method allows you to place the segment anywhere in the messages by index
+
+```C#
+  //Parse a whole message into the object model from a string
+  string MessageExample = "<This would be the example HL7 message from above>"
+  var oHL7 = Creator.Message(MessageExample);
+
+  //Obtain a reference to the segments we are interested in
+  var oOBXHemaglobin = oHL7.SegmentList("OBX").SingleOrDefault(x => x.Field(3).Component(4).AsString == "HB");
+
+  //Make a clone of the Hemaglobin OBX segment to a new segment instance
+  var oNewOBXSegment = oOBXHemaglobin.Clone();
+
+  //Update the segment  
+  oNewOBXSegment.Field(1).AsString = "1";
+  oNewOBXSegment.Field(2).AsString = "NM";
+  oNewOBXSegment.Field(3).Component(4).AsString = "PLAT";
+  oNewOBXSegment.Field(3).Component(5).AsString = "Platelet";
+  oNewOBXSegment.Field(5).AsString = "198";
+  oNewOBXSegment.Field(6).Component(1).AsString = "x10^9/L";
+  oNewOBXSegment.Field(7).AsString = "150-400";
+  oNewOBXSegment.Field(14).AsString = "201504111035+1000";
+
+  //Insert the new segment at index 5, the first OBX segments positon 
+  oHL7.Insert(5, oNewOBXSegment);
+
+  //Of course, if you were to do this you would then need to 
+  //update the other segment's OBX-1 as they will have all been shuffled down
+  oHL7.Segment(6).Field(1).AsString = "2";
+  oHL7.Segment(7).Field(1).AsString = "3";
+  oHL7.Segment(8).Field(1).AsString = "4";
 ```
