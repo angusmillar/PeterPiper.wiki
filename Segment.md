@@ -28,7 +28,7 @@ var oNewOBXSegment = Creator.Segment("OBX|1|NM|^^^HB^Haemoglobin^GOODLAB||145|g/
 
 ```C#
 //Parse a whole message into the object model from a string 
-string MessageExample = "<This would be a HL7 V2 Message with an OBX segment>"
+string MessageExample = "<This would be a HL7 V2 Message with many OBX segments>"
 var oHL7 = Creator.Message(MessageExample);
 
 //Access parts of the OBX segment
@@ -38,33 +38,37 @@ string TheResultUnitType = oHL7.Segment("OBX").Field(6).Component(3).AsString;
 ```
 
 **Locate a Segment**
+
+Notice in the example above we did not specify which OBX segment we required. Peter Piper will always default to the first segment of the type asked for starting from the top of the message. Below we will look at other ways to select the desired segment when there are many of the same type present. 
 ```C#
-//Parse a whole message into the object model from a string 
-string MessageExample = "<This would be a HL7 V2 Message with an OBX segment>"
+//Parse a whole message into the object model from a string
+//Our example message will contain these 3 OBX Segment, among others. 
+//OBX|1|NM|^^^HB^Haemoglobin^GOODLAB||145|g/L^^ISO+|130-180||||F
+//OBX|2|NM|^^^RCC^Red Cell Count^GOODLAB||5.30|x10\S\12/L^^ISO+|4.50-6.50||||F
+//OBX|3|NM|^^^HCT^HCT^GOODLAB||0.43|L/L^^ISO+|0.40-0.54||||F
+ 
+//Parse the message
+string MessageExample = "<This would be a HL7 V2 Message with many OBX segments>"
 var oHL7 = Creator.Message(MessageExample);
 
-//Setup some string variables to populate
-string TheSegmentCode = string.Empty;
-string ThePatientSurname = string.Empty;
+//Setup some string variables to populate. We will get the Haemoglobin's result value and the HCT's normal range.
+string TheHaemoglobinResultValue = string.Empty;
+string TheHctNormalRangeValue = string.Empty;
 
-//Check the message has a PID segment
-if (oHL7.SegmentCount("PID") > 0)
-{
-  //Create a referance to the PID segment
-  var oPID = oHL7.Segment("PID");
-
-  //What is the segment's code, (obviously its 'PID') 
-  string TheSegmentCode = oPID.Code;
-
-  //Acccess the patients surname from PID-5
-  string ThePatientSurname = oPID.Field(5).Component(1).AsString;
-}
-
+//Check there are more then zero OBX Segments in our message
 if (oHL7.SegmentCount("OBX") > 0)
 {
+  //Obtain areferance to the Segments we are intreasted in
   var oOBXHemaglobin = oHL7.SegmentList("OBX").SingleOrDefault(x => x.Field(3).Component(4).AsString == "HB");
-  
+  var oOBXHct = oHL7.SegmentList("OBX").SingleOrDefault(x => x.Field(3).Component(4).AsString == "HCT");
 
+  //Get the values we are interested in from the Segments.
+  //I also check we actually found the segment with a check for null.  
+  if (oOBXHemaglobin != null)
+    TheHaemoglobinResultValue = oOBXHemaglobin.Field(5).AsString;
+  
+  if (oOBXHct != null)  
+    TheHctNormalRangeValue = oOBXHct .Field(7).AsString;
 }
 
 ```
