@@ -42,8 +42,4 @@ So how does Peter Piper work? It deals with the very basics of HL7 V2 messages, 
 * ***SubCompoents:*** a Component can have many SubComponents ```|Compoent1^SubCompoent1&SubCompoent2&SubCompoent3^Compoent3|``` 
 * ***Content:*** A string can have escapes within it, such as the highlighting escape ```\H\```. Content is the strings between the escapes characters ```\```, remember that the escape content is also content. So the ```H``` is a string after an escape character.  ```|This is content 0 not highlighted\H\ this is content 2 highlighted \N\ this is content 4 not highlighted|``` Content 1 is the actual escape content ```H``` and Content 3 is the actual escape content ```N```. 
 
-**For more documentation follow these links**
-
-[Message](https://github.com/angusmillar/PeterPiper/wiki/Message)
-    
  
