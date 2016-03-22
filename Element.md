@@ -20,7 +20,7 @@ To resolve this you need to understand the concept of 'Element'. An element cont
 ![Example 2](https://github.com/angusmillar/PeterPiper/blob/Development/Documentation/Images/ElementRepeatImage.png)
 
 #####Now we demonstrate how to access the field repeats.
-Notice that in the syntax below that there are two different ways to access the first repeat in the element.    
+Notice in the syntax below there are two different ways to access the first repeat in the element. The rule for the ```Field()``` method is that it always returns the first repeat within an element. Yet, if the field repeat you require is not the first repeat then you must reference it via the ```Element()``` method followed by the ```Repeat()``` method specifying which repeat you want.
 
 ![Example 3](https://github.com/angusmillar/PeterPiper/blob/Development/Documentation/Images/ElementAccessImage.png)
 
