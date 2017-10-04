@@ -3,7 +3,7 @@
 **Peter Piper is an HL7 V2 Parser for .NET Framework 4 implemented in C# and compiles to a single PeterPiper.dll**
 ***
 
-> **MSH**|^~\&|**Peter Piper** parsed a peck of pickled patients~A peck of pickled patients **Peter Piper** parsed~If **Peter Piper** picked a peck of pickled patients~Where's the peck of pickled patients **Peter Piper** parsed?
+> **MSH**|^~\\&|**Peter Piper** parsed a peck of pickled patients\~A peck of pickled patients **Peter Piper** parsed\~If **Peter Piper** picked a peck of pickled patients\~Where's the peck of pickled patients **Peter Piper** parsed?
 
 ***
 
